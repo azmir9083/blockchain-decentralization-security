@@ -20,6 +20,8 @@ import math
 import os
 from collections import defaultdict
 
+from models import nakamoto_p, z_for, rosenfeld_p
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -213,7 +215,7 @@ ax.tick_params(axis="y", length=0)
 ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), fontsize=6, frameon=False, ncol=3, handlelength=1.6, columnspacing=1.0)
 fig.subplots_adjust(left=0.19, right=0.84, bottom=0.2, top=0.82)
 for ext in ("pdf", "png"):
-    fig.savefig(os.path.join(FIG, f"fig2_value_by_system.{ext}"), dpi=220)
+    fig.savefig(os.path.join(FIG, f"fig2_value_by_system.{ext}"), dpi=220, metadata={"CreationDate": None} if ext == "pdf" else {})
 plt.close(fig)
 
 # Figure 3: off-chain share by year, value vs incidents
@@ -237,7 +239,7 @@ ax.yaxis.grid(True, color=GRID, linewidth=0.5)
 ax.set_axisbelow(True)
 fig.subplots_adjust(left=0.19, right=0.74, bottom=0.14, top=0.96)
 for ext in ("pdf", "png"):
-    fig.savefig(os.path.join(FIG, f"fig3_offchain_trend.{ext}"), dpi=220)
+    fig.savefig(os.path.join(FIG, f"fig3_offchain_trend.{ext}"), dpi=220, metadata={"CreationDate": None} if ext == "pdf" else {})
 plt.close(fig)
 
 
@@ -291,20 +293,6 @@ with open(os.path.join(RES, "e2_ethereum_staking.csv"), "w", newline="") as f:
 
 
 # =============================================================== E3: double-spend model
-def nakamoto_p(q, z):
-    """Nakamoto (2008) Sec. 11: probability an attacker with share q ever catches up from z blocks behind."""
-    p = 1.0 - q
-    if q >= p:
-        return 1.0
-    lam, s = z * (q / p), 1.0
-    for k in range(z + 1):
-        pois = math.exp(-lam + (k * math.log(lam) if lam > 0 else 0.0) - math.lgamma(k + 1)) if (lam > 0 or k == 0) else 0.0
-        s -= pois * (1 - (q / p) ** (z - k))
-    return s
-
-def z_for(q, target=0.001):
-    return next(z for z in range(100000) if nakamoto_p(q, z) < target)
-
 # self-checks against Nakamoto (2008): table values and the "P < 0.1%" table
 assert abs(nakamoto_p(0.1, 5) - 0.0009137) < 1e-6 and abs(nakamoto_p(0.3, 5) - 0.1773523) < 1e-6
 assert [z_for(q) for q in (0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45)] == [5, 8, 11, 15, 24, 41, 89, 340]
@@ -410,17 +398,6 @@ late = [v for y, _, v in loo if 2024 <= y <= 2026]
 note(f"    mean 2021-22 = {sum(early)/len(early):.1f}%, mean 2024-26 = {sum(late)/len(late):.1f}%")
 
 # V5 Rosenfeld (2014) exact negative-binomial model alongside Nakamoto
-def rosenfeld_p(q, n):
-    p = 1.0 - q
-    if q >= p:
-        return 1.0
-    if n == 0:
-        return 1.0
-    lp, lq, tot = math.log(p), math.log(q), 0.0
-    for m in range(n + 1):
-        lc = math.lgamma(m + n) - math.lgamma(m + 1) - math.lgamma(n)
-        tot += math.exp(lc + n * lp + m * lq) - math.exp(lc + m * lp + n * lq)
-    return 1.0 - tot
 # self-check against Rosenfeld's Table 1 (q = 10%: n=1..6)
 for n, v in zip(range(1, 7), [0.20, 0.056, 0.01712, 0.00546, 0.00178, 0.00059]):
     assert abs(rosenfeld_p(0.1, n) - v) / v < 0.02, (n, rosenfeld_p(0.1, n), v)
@@ -546,7 +523,7 @@ ax.yaxis.grid(True, color=GRID, linewidth=0.5)
 ax.set_axisbelow(True)
 fig.subplots_adjust(left=0.15, right=0.77, bottom=0.19, top=0.96)
 for ext in ("pdf", "png"):
-    fig.savefig(os.path.join(FIG, f"fig4_double_spend.{ext}"), dpi=220)
+    fig.savefig(os.path.join(FIG, f"fig4_double_spend.{ext}"), dpi=220, metadata={"CreationDate": None} if ext == "pdf" else {})
 plt.close(fig)
 
 open(os.path.join(RES, "summary.txt"), "w").write("\n".join(out) + "\n")
