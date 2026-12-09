@@ -1,43 +1,151 @@
-# Replication package
-**"Blockchain and Cybersecurity: Does Decentralization Improve Security? Evidence from 1,395 Security Incidents and Measured Consensus Concentration"** by Azmir Bhuiyan, San Francisco Bay University.
+# Blockchain and Cybersecurity: Does Decentralization Improve Security?
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Incidents](https://img.shields.io/badge/Incidents%20analyzed-1%2C395-orange)](data/defillama_hacks_2026-12-07.json)
+[![Stolen value](https://img.shields.io/badge/Stolen%20value-%2427.68B-red)](results/summary.txt)
+[![Paper](https://img.shields.io/badge/Paper-IEEE%20format%20(PDF)-00629B)](paper/Bhuiyan_Blockchain_Decentralization_Security.pdf)
+
+Code, data and paper for a measurement study of **where blockchain security actually fails**: at the decentralized consensus layer, in on-chain code, or in the centralized operations built on top.
+
+**Paper:** [`paper/Bhuiyan_Blockchain_Decentralization_Security.pdf`](paper/Bhuiyan_Blockchain_Decentralization_Security.pdf) (6 pages, IEEE conference format)
+
+## Author
+
+- **Md Azmir Bhuiyan**, School of Engineering, San Francisco Bay University, Fremont, CA
+
+## What the paper asks
+
+Blockchains are often called secure *because* they are decentralized. Is that true in practice?
+
+The study measures every incident in the DefiLlama hacks database (**1,395 incidents, $27.68 billion, 2011–2026**) and asks three questions:
+
+1. **Where are losses realized:** in consensus, in on-chain code, or in off-chain operations (keys, signing systems, staff)?
+2. **How decentralized is consensus** on Bitcoin and Ethereum, measured directly?
+3. **What does that concentration mean** for the payments users rely on?
+
+## Key findings
+
+| Failure layer | Share of incidents | Share of stolen value |
+|---|---:|---:|
+| Off-chain operations (keys, signing, staff) | 24.5% | **70.9%** |
+| On-chain code (contracts, bridges, oracles) | 71.5% | 28.0% |
+| Consensus (51% attacks) | 0.9% | **0.1%** |
+| Insider fraud | 3.0% | 1.0% |
+
+- **Consensus almost never fails.** Only 12 majority-hash attacks appear, all on small proof-of-work coins between 2018 and 2020, totaling 0.1% of stolen value. None involve Bitcoin or Ethereum.
+- **There are two different failure patterns.** Centralized exchanges lose **96.6%** of their stolen value through off-chain failures (95% CI 87.1–99.3%). On-chain protocols lose **71.8%** through code bugs (95% CI 58.0–83.1%).
+- **Catastrophic losses are off-chain.** Off-chain failures are 24.5% of all incidents but **56 of the 100 largest** (Fisher exact test, p ≈ 2×10⁻¹²). The popular "attackers moved from code to keys" story holds for the biggest hacks, not for the typical one.
+- **Consensus is concentrated.** Three mining pools mined a majority of Bitcoin blocks in every window from one week to one year, and 3–4 entities hold more than one third of Ethereum stake.
+- **What that means:** under Rosenfeld's exact double-spend model, a hypothetical coalition of the two largest Bitcoin pools would reverse a six-confirmation payment with probability **0.79**.
+
+![Stolen value by system type and failure layer](figures/fig2_value_by_system.png)
+
+## Results
+
+### Where the money was lost, by system type
+
+| System | Stolen value (incidents) | Off-chain operations | On-chain code |
+|---|---:|---:|---:|
+| Centralized exchanges | $13.04B (121) | **96.6%** | 3.2% |
+| On-chain protocols | $10.02B (1,198) | 25.4% | **71.8%** |
+| of which bridges | $3.72B (109) | 27.6% | 72.4% |
+| Other | $4.62B (76) | 97.1% | 2.9% |
+
+### The trend is driven by a few mega-hacks
+
+The off-chain share of value rose from 35.2% (2021) to 82.2% (2026). Remove each year's single largest incident and the rise is modest (38.0% in 2021–22 vs. 48.9% in 2024–26), while the share of *incidents* stays between 19% and 27%.
+
+![Off-chain share by year](figures/fig3_offchain_trend.png)
+
+### Bitcoin mining concentration (mempool.space)
+
+| Window | Largest pool | Top 2 | Top 3 | Nakamoto coefficient |
+|---|---:|---:|---:|---:|
+| 1 month (4,222 blocks) | 24.2% | 45.5% | 62.3% | 3 |
+| 3 months (13,218 blocks) | 25.1% | 45.8% | 62.1% | 3 |
+| 1 year (52,315 blocks) | 27.7% | 46.1% | 59.5% | 3 |
+
+### What concentration means for a payment
+
+| Coalition (1-year share) | Success at 6 confirmations | Confirmations for < 0.1% risk |
+|---|---:|---:|
+| Largest pool (27.7%) | 0.11 | 25 (~4.2 hours) |
+| Top 2 pools (46.1%) | 0.79 | 907 (~6.3 days) |
+| Top 3 pools (59.5%) | 1.00 | never |
+
+![Double-spend success probability](figures/fig4_double_spend.png)
+
+## Validation
+
+The analysis does not depend on hand-picked cases or on trusting one source.
+
+- **Data fidelity:** all 25 of CoinPaprika's largest incidents match this copy of DefiLlama; all 21 individually reported amounts agree.
+- **Labels, largest incidents:** 88% agreement with CoinPaprika's independent categories (Cohen's κ = 0.75).
+- **Labels, smaller incidents:** 50 of 50 agree with DeFiHackLabs root causes in a random sample (98.8% across 405 matches); 11 of 12 sampled off-chain incidents confirmed by public post-mortems, none contradicted.
+- **Coverage:** all 10 of the largest exchange hacks (Crystal Intelligence) are present. DefiLlama holds 12 of 31 known 51% attacks, and even in the worst case the missing ones would keep consensus losses at or below 1.32% of value.
+- **Statistics:** bootstrap and exact Clopper–Pearson 95% intervals, tail-excluded trends, and two alternative classification rules.
+- **Models checked against the originals:** the code reproduces Nakamoto's (2008) and Rosenfeld's (2014) published tables on every run.
+
+## Data
+
+| File | Content |
+|---|---|
+| `data/defillama_hacks_2026-12-07.json` | All 1,395 DefiLlama incidents (archived copy, 7 Dec 2026) |
+| `data/btc_pools_api.csv` | Blocks per Bitcoin mining pool over 1 month, 3 months and 1 year (mempool.space API) |
+| `data/btc_pool_snapshots.csv` | Top-3 pool shares in ten weekly windows |
+| `data/eth_staking.csv` | Largest Ethereum staking entities (Lido H1 2026 report, Dune snapshot) |
+| `data/consensus_attacks.csv` | The 12 DefiLlama records that are 51% attacks |
+| `data/coinpaprika_top25.csv`, `data/crystal_top10_cex.csv` | Independent lists used for validation and coverage |
+| `data/defihacklabs_incidents.csv`, `data/offchain_audit.csv` | Root-cause labels and post-mortem sources for the label audits |
+
+## Methods
+
+- **Mechanical classification:** each incident's failure layer comes from DefiLlama's own `classification` field, with one documented override (12 misfiled 51% attacks).
+- **System type** from `target_type`: centralized exchanges vs. on-chain protocols (DeFi, chains, tokens, bridges) vs. other.
+- **Uncertainty:** 5,000-resample bootstrap for value shares, exact binomial intervals for count shares, a one-sided Fisher exact test for the tail.
+- **Robustness:** a technique-level reclassification rule, and results without the two largest records (Binance 2026, LuBian 2020).
+- **Concentration:** Nakamoto coefficient, Herfindahl–Hirschman index, and entities needed to exceed 1/3 and 1/2 of stake.
+- **Double-spend:** Rosenfeld's exact negative-binomial model, with Nakamoto's approximation for comparison.
+
+## Repository structure
 
 ```
-python3 analysis.py      # Python 3.10+, matplotlib, scipy. Regenerates every number, table and figure.
+blockchain-decentralization-security/
+├── src/
+│   └── analysis.py        # every experiment, validation check, table and figure
+├── data/                  # archived inputs (JSON / CSV)
+├── results/               # computed tables (.csv) and summary.txt with every number in the paper
+├── figures/               # Figs. 2–4 (.png / .pdf)
+├── paper/                 # the paper (PDF)
+├── CITATION.cff
+├── requirements.txt
+└── README.md
 ```
-Outputs: `results/summary.txt` (every number quoted in the paper), `results/e1_*.csv`, `results/e2_*.csv`, `results/e3_*.csv`, `figures/fig2-4.(pdf|png)`. The paper is in `paper/`.
 
-## Data (all public; retrieved 7 Dec 2026 unless stated)
-| File | Content | Source |
-|---|---|---|
-| `data/defillama_hacks_2026-12-07.json` | All 1,395 incidents in the DefiLlama hacks database ($27.68B): date, name, amount, classification, technique, target type, bridge flag | Nightly mirror of `https://api.llama.fi/hacks` by Blockchain Lab (`github.com/Blockchains/blockchainlab-api`, file `v1/security-incidents.json`, generated 2026-12-07T13:33Z). Schema: `data/security-incidents.schema.json` |
-| `data/consensus_attacks.csv` | 12 DefiLlama records that are majority-hash (51%) or reorg attacks on proof-of-work chains | Author's identification; see "Override" below |
-| `data/btc_pools_api.csv` | Blocks mined per Bitcoin pool over 1 month, 3 months and 1 year | `https://mempool.space/api/v1/mining/pools/{1m,3m,1y}` |
-| `data/btc_pool_snapshots.csv` | Top-3 pool shares in ten 1-week dashboard windows, by chain-tip height 967,083 to 976,320 | mempool.space mining dashboard (one direct capture at block 976,243; others are cached copies from mempool.space mirrors) |
-| `data/coinpaprika_top25.csv` | CoinPaprika's independent read of DefiLlama's 25 largest incidents (24 Nov 2026), with amounts and its own failure categories; used to validate the mirror and the classification | coinpaprika.com/education/biggest-crypto-hacks/ |
-| `data/crystal_top10_cex.csv` | Crystal Intelligence's ten largest centralized-exchange hacks, matched to DefiLlama records (coverage check) | crystalintelligence.com (updated 2 Nov 2026) |
-| `data/defihacklabs_incidents.csv` | 917 incidents with independent root-cause labels, from DeFiHackLabs (commit def3b01, 7 Dec 2026); used to audit smaller incidents | github.com/SunWeb3Sec/DeFiHackLabs |
-| `data/offchain_audit.csv` | Random sample (seed 7) of 12 smaller off-chain incidents checked against public post-incident reports | sources listed per row |
-| `data/eth_staking.csv` | Largest Ethereum staking entities' shares on two dates | Lido H1 2026 report as reported by CryptoSlate (30 Jun 2026); Dune snapshot as reported by Panaprium (15 Oct 2026) |
+## How to run
 
-## Classification (mechanical)
-- **Failure layer** comes from DefiLlama's own `classification` field:
-  - *Off-chain operations* = Key Compromise, Frontend & Infrastructure, Social Engineering
-  - *On-chain code* = Access Control, Bridge & Cross-Chain, Token & Share Accounting, Oracle Manipulation, Input Validation, Reentrancy, Protocol Logic, Governance, Market Manipulation
-  - *Insider fraud* = Rugpull
-- **Override (the only author judgment):** DefiLlama files 12 proof-of-work 51%/reorg attacks under labels such as "Forged Proof" or "Validator Key Compromised". They are listed in `consensus_attacks.csv` and coded as *Consensus (51%)*. Two are documented by MIT DCI (Vertcoin Dec 2019, Bitcoin Gold Jan 2020) and one by Bitquery (Ethereum Classic Aug 2020); the rest are widely reported 51% incidents of 2018–2020.
-- **Sensitivity rule:** a technique-level rule moves any incident whose `technique` names keys, phishing, signers, malware, DNS, front ends, supply chain, insiders, admin drains, impersonation, API keys, databases, credentials, proxy-upgrade hijacks or cloud into *Off-chain operations*.
-- **System type** comes from `target_type`: *Custodial exchanges* = CEX. *On-chain protocols* = DeFi Protocol, Chain, Layer 1, Token, NFTfi, Liquidity Pool, DAO, Prediction Market, RWA, NFT Marketplace. *Other* = everything else (custodial wallets, gaming, payments, and so on).
+Requires Python 3.10+.
 
-## Validation and statistics
-- Smaller-incident audit: 405 incidents outside the top 25 matched to DeFiHackLabs; random 50 agree 50/50 (exact 95% CI 93-100%); all 405 agree 98.8%. Off-chain labels: 11 of 12 sampled confirmed, 1 unresolved, 0 contradicted (`results/v9_audit_sample.csv`).
-- Coverage: 10/10 of the largest exchange hacks are present; 12 of 31 known 51% attacks (Baruwa et al., arXiv:2310.14307) are present, and an upper bound shows consensus losses stay at or below 1.32% of value.
-- Exact Clopper-Pearson intervals for incident-count shares (scipy).
-- Mirror fidelity: all 25 CoinPaprika incidents match on name and date, and all 21 individually reported amounts agree.
-- Classification agreement with CoinPaprika: 22/25 (88%), Cohen's kappa = 0.75.
-- 95% percentile-bootstrap CIs (5,000 resamples, seed 20261207); annual shares are also recomputed without each year's largest incident; a one-sided Fisher exact test checks whether off-chain failures are over-represented among the largest incidents.
+```bash
+git clone https://github.com/azmir9083/blockchain-decentralization-security.git
+cd blockchain-decentralization-security
+pip install -r requirements.txt
 
-## Model checks
-`nakamoto_p` reproduces Nakamoto (2008) Sec. 11, including the full "P < 0.1%" table (q = 0.10 … 0.45 → z = 5, 8, 11, 15, 24, 41, 89, 340). `rosenfeld_p` reproduces Rosenfeld (2014) Table 1 (q = 0.1, n = 1 … 6). The script asserts both on every run.
+python src/analysis.py
+```
 
-## Known limitations
-DefiLlama values are gross USD at time of theft, before recoveries; 75 records have no amount. Pool shares measure pools, not individual miners. Ethereum entity labels differ between data providers, so both sources are reported.
+The script runs in under a minute on a laptop, checks the double-spend models against the published tables, and writes every table to `results/` and every figure to `figures/`. All numbers in the paper are in `results/summary.txt`.
+
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@misc{bhuiyan2026decentralization,
+  title  = {Blockchain and Cybersecurity: Does Decentralization Improve Security?},
+  author = {Bhuiyan, Md Azmir},
+  year   = {2026},
+  note   = {Manuscript, San Francisco Bay University},
+  url    = {https://github.com/azmir9083/blockchain-decentralization-security}
+}
+```

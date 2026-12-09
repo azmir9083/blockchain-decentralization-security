@@ -11,7 +11,7 @@ E2  How concentrated is consensus?  Bitcoin mining-pool shares from the mempool.
 E3  What does concentration imply?  Attacker success probability from Nakamoto (2008, Sec. 11) for
     coalitions of the largest pools; the implementation is checked against Nakamoto's own tables.
 
-Run: python3 analysis.py   -> results/*.csv, results/summary.txt, figures/*.pdf|png
+Run: python3 src/analysis.py   -> results/*.csv, results/summary.txt, figures/*.pdf|png
 """
 import csv
 import re
@@ -24,7 +24,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA, RES, FIG = (os.path.join(HERE, d) for d in ("data", "results", "figures"))
 os.makedirs(RES, exist_ok=True)
 os.makedirs(FIG, exist_ok=True)

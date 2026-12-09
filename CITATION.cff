@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Blockchain and Cybersecurity: Does Decentralization Improve Security?"
+authors:
+  - family-names: Bhuiyan
+    given-names: Md Azmir
+    affiliation: "San Francisco Bay University"
+date-released: 2026-12-08
+url: "https://github.com/azmir9083/blockchain-decentralization-security"
+repository-code: "https://github.com/azmir9083/blockchain-decentralization-security"
+keywords:
+  - blockchain security
+  - decentralization
+  - security incidents
+  - Nakamoto coefficient
+  - double-spend
