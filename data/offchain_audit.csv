@@ -1,0 +1,13 @@
+date,name,defillama_classification,defillama_technique,verified_layer,result,evidence
+2023-09-19,Balancer V2,Frontend & Infrastructure,Frontend Compromise,Off-chain operations,confirmed,"Balancer front-end DNS hijack, Sept 2023 (widely reported)"
+2025-09-10,Evoq Finance,Key Compromise,Private Key Compromised,Off-chain operations,confirmed,"Nominis monthly report Sept 2025: Type Private Key Compromise (nominis.io)"
+2022-09-07,GERA,Key Compromise,Deployer Key Compromised,Off-chain operations,confirmed,"CertiK, Wintermute hack blog: Gera Coin $1.4M listed among 2022 private key compromises (certik.com/blog/wintermute-hack)"
+2026-09-19,Fetch.ai,Key Compromise,Private Key Compromised,Off-chain operations,confirmed,"Fetch.ai preliminary analysis: compromised signing key, not a contract flaw (cryptopolitan.com)"
+2026-07-15,TeleSwap,Key Compromise,Hot Wallet Key Compromised,Off-chain operations,confirmed,"SlowMist Hacked: attack method Private Key Leakage (hacked.slowmist.io)"
+2019-09-28,Chain Fusion,Key Compromise,Private Key Compromised,Off-chain operations,confirmed,"Fusion Foundation: swap wallet compromised because the private key was stolen (financemagnates.com)"
+2026-05-18,Echo Bridge,Key Compromise,Private Key Compromised,Off-chain operations,confirmed,"Echo Protocol: compromised admin key (decrypt.co/368315)"
+2023-02-27,MyAlgo,Frontend & Infrastructure,CDN Compromise,Off-chain operations,confirmed,"MyAlgo wallet CDN compromise, Feb 2023 (widely reported)"
+2015-08-15,BTER,Key Compromise,Private Key Compromised,Off-chain operations,confirmed,"BTER exchange wallet theft of 50M NXT, 2015 (listed in Medium compilation of exchange hacks)"
+2026-08-05,KITE Foundation,Key Compromise,Private Key Compromised,undetermined,unresolved,"Kite Foundation says the attack was contained and no tokens were taken; no root cause disclosed (cryptopolitan / mitrade)"
+2020-12-21,Exmo,Key Compromise,Hot Wallet Key Compromised,Off-chain operations,confirmed,"EXMO hot wallet compromise, Dec 2020 (widely reported)"
+2024-10-05,EigenLayer,Social Engineering,Impersonation Scam,Off-chain operations,confirmed,"EigenLayer: investor email thread compromised by attacker (theblock.co)"

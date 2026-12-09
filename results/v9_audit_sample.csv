@@ -1,0 +1,51 @@
+defillama_date,defillama_name,defillama_classification,defillama_layer,defihacklabs_date,defihacklabs_name,defihacklabs_root_cause,defihacklabs_layer,agree
+2022-09-08,New Free DAO,Protocol Logic,On-chain code,2022-09-08,NewFreeDAO,Flashloans Attack,On-chain code,True
+2026-05-16,Adshares,Bridge & Cross-Chain,On-chain code,2026-05-15,AdsharesBridge,Insufficient Validation,On-chain code,True
+2026-10-06,Set Protocol,Token & Share Accounting,On-chain code,2026-10-06,SetProtocol,"a second RebalancingSetTokenV3 vault (ETHMACOAPY) hit by the same permissionless actualizeFee() divCeil rounding, the attacker issues the rebalancing set then donates the residual base set into the vault own backing so the zero-fee recompute bumps unitShares from 12253 to 12264, then redeems the sam",On-chain code,True
+2021-06-28,Safe Dollar,Protocol Logic,On-chain code,2021-06-28,SafeDollar,Deflationary token uncompatible,On-chain code,True
+2024-09-03,Penpie,Reentrancy,On-chain code,2024-09-03,Penpiexyz_io,Reentrancy and Reward Manipulation,On-chain code,True
+2024-11-14,vETH,Oracle Manipulation,On-chain code,2024-11-14,vETH,Vulnerable Price Dependency,On-chain code,True
+2024-12-18,SlurpyCoin,Protocol Logic,On-chain code,2024-12-18,SlurpyCoin,Logic Flaw,On-chain code,True
+2026-03-17,dTRINITY dLEND,Token & Share Accounting,On-chain code,2026-03-17,dTRINITY dLEND,Empty-market liquidityIndex inflation,On-chain code,True
+2021-07-11,ChainSwap Bridge,Bridge & Cross-Chain,On-chain code,2021-07-10,Chainswap,"Bridge, logic flaw",On-chain code,True
+2026-05-24,Fractal Protocol,Reentrancy,On-chain code,2026-05-22,FractalProtocol,Business Logic Flaw,On-chain code,True
+2022-04-28,DEUS Finance,Oracle Manipulation,On-chain code,2022-04-28,DEUS DAO,Flashloan & Price Oracle Manipulation,On-chain code,True
+2023-03-08,DKP,Oracle Manipulation,On-chain code,2023-03-08,- DKP,FlashLoan price manipulation,On-chain code,True
+2026-06-14,Aztec Connect,Bridge & Cross-Chain,On-chain code,2026-06-17,Aztec V1,escapeHatch Proof-Forgery (permissionless RollupProcessor exit),On-chain code,True
+2022-12-10,Lodestar V0,Oracle Manipulation,On-chain code,2022-12-11,- Lodestar,FlashLoan price manipulation,On-chain code,True
+2023-11-07,Curve Finance MEV Bot,Access Control,On-chain code,2023-11-07,MEVbot,Lack of access control,On-chain code,True
+2026-09-21,The Internet Token,Access Control,On-chain code,2026-09-21,InternetToken,permissionless swapV3 with caller-supplied pool lets a fake callback mint INT arbitrarily,On-chain code,True
+2026-09-30,SKYDAO,Protocol Logic,On-chain code,2026-09-30,SKYDAO,"sell-path controller burns the pair's SKYDAO and syncs before the net sell is credited, latching a near-zero reserve that a direct pair.swap drains for the pair's entire USDT",On-chain code,True
+2026-06-03,ATM,Protocol Logic,On-chain code,2026-06-04,ATM Token,Hidden transferFrom Auto-Swap Drain,On-chain code,True
+2025-01-07,IPC AI,Protocol Logic,On-chain code,2025-01-07,IPC Incorrect burn pairs,Logic Flaw,On-chain code,True
+2024-11-24,Proxy_b7e1,Protocol Logic,On-chain code,2024-11-24,Proxy_b7e1,Logic Flaw,On-chain code,True
+2023-06-15,CFC,Token & Share Accounting,On-chain code,2023-06-15,CFC,Uniswap Skim() token balance attack,On-chain code,True
+2022-12-02,Overnight Finance,Protocol Logic,On-chain code,2022-12-02,- OverNight,FlashLoan Attack,On-chain code,True
+2026-10-02,GoldPesa,Token & Share Accounting,On-chain code,2026-10-02,GoldPesa,"the GPX V4 hook rebalances protocol liquidity inside beforeSwap via a burn and TAKE_PAIR that run in the attacker's own open PoolManager unlock, and never checks the PositionManager deltas are settled first, so an unsettled mint debt parked in the same unlock nets against the hook's burn credit and ",On-chain code,True
+2023-02-02,Orion Pools,Reentrancy,On-chain code,2023-02-03,- Orion Protocol,Reentrancy,On-chain code,True
+2025-04-04,AIRWA,Access Control,On-chain code,2025-04-04,AIRWA,Access Control,On-chain code,True
+2021-12-18,Grim Finance,Reentrancy,On-chain code,2021-12-18,Grim Finance,Flashloan & Reentrancy,On-chain code,True
+2022-08-01,Reaper Farm,Access Control,On-chain code,2022-08-01,Reaper Farm,Business Logic Flaw : Lack of access control mechanism,On-chain code,True
+2022-03-09,Fantasm Finance,Input Validation,On-chain code,2022-03-09,Fantasm Finance,Business logic in mint(),On-chain code,True
+2023-11-22,KyberSwap Elastic,Token & Share Accounting,On-chain code,2023-11-22,KyberSwap,precision loss,On-chain code,True
+2025-01-06,Mosca,Token & Share Accounting,On-chain code,2025-01-06,Mosca,Logic Flaw,On-chain code,True
+2023-09-02,DAppSocial,Access Control,On-chain code,2023-09-02,DAppSocial,Business Logic Flaw,On-chain code,True
+2022-12-12,BGLD,Oracle Manipulation,On-chain code,2022-12-12,- BGLD (Deflationary token),FlashLoan price manipulation,On-chain code,True
+2024-08-28,Aave,Access Control,On-chain code,2024-08-28,AAVE,Arbitrary Call Error,On-chain code,True
+2026-11-15,Chain Games,Protocol Logic,On-chain code,2026-11-15,ChainGames,"Chain Games runs a fork of Polygon's ValidatorShare delegated staking for its CHAIN token, and ValidatorShare.restake() reinvests a holder's accrued liquid rewards into new shares as (rewardPerShare - initialRewardPerShare) * balance, so a freshly created contract that receives shares by ERC20 trans",On-chain code,True
+2021-05-05,ValueDefi,Access Control,On-chain code,2021-05-08,Value Defi,Cross Contract Reentrancy,On-chain code,True
+2025-11-10,DRLVaultV3,Oracle Manipulation,On-chain code,2025-11-10,DRLVaultV3,Price Manipulation,On-chain code,True
+2022-03-15,Agave,Reentrancy,On-chain code,2022-03-15,Agave Finance,ERC667 Reentrancy,On-chain code,True
+2024-04-19,Hedgey,Input Validation,On-chain code,2024-04-19,HedgeyFinance,Logic Flaw,On-chain code,True
+2026-01-08,Truebit,Token & Share Accounting,On-chain code,2026-01-09,Truebit,OverFlow,On-chain code,True
+2025-01-12,Unilend V2,Protocol Logic,On-chain code,2025-01-12,Unilend,Logic Flaw,On-chain code,True
+2021-04-28,Uranium Finance,Token & Share Accounting,On-chain code,2021-04-28,Uranium,Miscalculation,On-chain code,True
+2024-04-22,Z123,Oracle Manipulation,On-chain code,2024-04-22,Z123,price manipulation,On-chain code,True
+2024-02-24,BlueBerry,Oracle Manipulation,On-chain code,2024-02-23,BlueberryProtocol,logic flaw,On-chain code,True
+2026-05-26,SKP,Token & Share Accounting,On-chain code,2026-05-26,SKP Token,Owner Backdoor LP Burn + Price Manipulation,On-chain code,True
+2024-03-15,MOBOX,Protocol Logic,On-chain code,2024-03-14,MO,business logic flaw,On-chain code,True
+2024-04-12,Sumer.money,Reentrancy,On-chain code,2024-04-12,SumerMoney,Reentrancy,On-chain code,True
+2022-12-01,APC,Oracle Manipulation,On-chain code,2022-12-01,- APC,FlashLoan & price manipulation,On-chain code,True
+2024-09-23,Bankroll Network,Input Validation,On-chain code,2024-09-23,Bankroll_Network,Incorrect input validation,On-chain code,True
+2026-09-09,Zentra Finance,Token & Share Accounting,On-chain code,2026-09-09,ZentraFinance,"aToken burn safeguard clamps to zero, repayWithATokens clears debt without burning",On-chain code,True
+2021-09-04,DAO Maker Vesting,Access Control,On-chain code,2021-09-03,DAO Maker,Bad Access Controal,On-chain code,True

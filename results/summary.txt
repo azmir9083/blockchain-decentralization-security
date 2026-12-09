@@ -1,0 +1,154 @@
+E1  DefiLlama hacks (mirror generated 2026-12-07T13:33:08.703Z)
+incidents=1395, with amount=1320, total=$27.68B, span 2011-06-19..2026-12-06
+
+[All incidents] n=1395, $27.68B  by layer
+  Off-chain operations   n= 342 ( 24.5% of incidents)  $ 19.62B ( 70.9% of value)
+  On-chain code          n= 997 ( 71.5% of incidents)  $  7.75B ( 28.0% of value)
+  Consensus (51%)        n=  12 (  0.9% of incidents)  $  0.03B (  0.1% of value)
+  Insider fraud          n=  42 (  3.0% of incidents)  $  0.28B (  1.0% of value)
+  Unclassified           n=   2 (  0.1% of incidents)  $  0.00B (  0.0% of value)
+
+[All incidents, technique-level rule] n=1395, $27.68B  by layer_t
+  Off-chain operations   n= 349 ( 25.0% of incidents)  $ 19.89B ( 71.9% of value)
+  On-chain code          n= 990 ( 71.0% of incidents)  $  7.48B ( 27.0% of value)
+  Consensus (51%)        n=  12 (  0.9% of incidents)  $  0.03B (  0.1% of value)
+  Insider fraud          n=  42 (  3.0% of incidents)  $  0.28B (  1.0% of value)
+  Unclassified           n=   2 (  0.1% of incidents)  $  0.00B (  0.0% of value)
+
+[Excluding Binance 2026 and LuBian 2020] n=1393, $17.82B  by layer
+  Off-chain operations   n= 340 ( 24.4% of incidents)  $  9.76B ( 54.8% of value)
+  On-chain code          n= 997 ( 71.6% of incidents)  $  7.75B ( 43.5% of value)
+  Consensus (51%)        n=  12 (  0.9% of incidents)  $  0.03B (  0.2% of value)
+  Insider fraud          n=  42 (  3.0% of incidents)  $  0.28B (  1.6% of value)
+  Unclassified           n=   2 (  0.1% of incidents)  $  0.00B (  0.0% of value)
+
+[Custodial exchanges] n=121, $13.04B  by layer
+  Off-chain operations   n= 102 ( 84.3% of incidents)  $ 12.59B ( 96.6% of value)
+  On-chain code          n=  18 ( 14.9% of incidents)  $  0.42B (  3.2% of value)
+  Insider fraud          n=   1 (  0.8% of incidents)  $  0.03B (  0.2% of value)
+
+[Custodial exchanges, technique-level rule] n=121, $13.04B  by layer_t
+  Off-chain operations   n= 102 ( 84.3% of incidents)  $ 12.59B ( 96.6% of value)
+  On-chain code          n=  18 ( 14.9% of incidents)  $  0.42B (  3.2% of value)
+  Insider fraud          n=   1 (  0.8% of incidents)  $  0.03B (  0.2% of value)
+
+[On-chain protocols] n=1198, $10.02B  by layer
+  Off-chain operations   n= 186 ( 15.5% of incidents)  $  2.54B ( 25.4% of value)
+  On-chain code          n= 958 ( 80.0% of incidents)  $  7.19B ( 71.8% of value)
+  Consensus (51%)        n=  12 (  1.0% of incidents)  $  0.03B (  0.3% of value)
+  Insider fraud          n=  40 (  3.3% of incidents)  $  0.26B (  2.5% of value)
+  Unclassified           n=   2 (  0.2% of incidents)  $  0.00B (  0.0% of value)
+
+[On-chain protocols, technique-level rule] n=1198, $10.02B  by layer_t
+  Off-chain operations   n= 193 ( 16.1% of incidents)  $  2.76B ( 27.5% of value)
+  On-chain code          n= 951 ( 79.4% of incidents)  $  6.98B ( 69.7% of value)
+  Consensus (51%)        n=  12 (  1.0% of incidents)  $  0.03B (  0.3% of value)
+  Insider fraud          n=  40 (  3.3% of incidents)  $  0.26B (  2.5% of value)
+  Unclassified           n=   2 (  0.2% of incidents)  $  0.00B (  0.0% of value)
+
+[Other] n=76, $4.62B  by layer
+  Off-chain operations   n=  54 ( 71.1% of incidents)  $  4.48B ( 97.1% of value)
+  On-chain code          n=  21 ( 27.6% of incidents)  $  0.13B (  2.9% of value)
+  Insider fraud          n=   1 (  1.3% of incidents)  $  0.00B (  0.1% of value)
+
+[Other, technique-level rule] n=76, $4.62B  by layer_t
+  Off-chain operations   n=  54 ( 71.1% of incidents)  $  4.54B ( 98.3% of value)
+  On-chain code          n=  21 ( 27.6% of incidents)  $  0.07B (  1.6% of value)
+  Insider fraud          n=   1 (  1.3% of incidents)  $  0.00B (  0.1% of value)
+
+[Bridge incidents] n=109, $3.72B  by layer
+  Off-chain operations   n=  28 ( 25.7% of incidents)  $  1.02B ( 27.6% of value)
+  On-chain code          n=  81 ( 74.3% of incidents)  $  2.69B ( 72.4% of value)
+
+[On-chain protocols, excluding bridges] n=1091, $6.31B  by layer
+  Off-chain operations   n= 159 ( 14.6% of incidents)  $  1.53B ( 24.2% of value)
+  On-chain code          n= 878 ( 80.5% of incidents)  $  4.50B ( 71.3% of value)
+  Consensus (51%)        n=  12 (  1.1% of incidents)  $  0.03B (  0.4% of value)
+  Insider fraud          n=  40 (  3.7% of incidents)  $  0.26B (  4.0% of value)
+  Unclassified           n=   2 (  0.2% of incidents)  $  0.00B (  0.0% of value)
+
+System shares of total value:
+  Custodial exchanges  n= 121 ( 8.7%)  $13.04B (47.1%)
+  On-chain protocols   n=1198 (85.9%)  $10.02B (36.2%)
+  Other                n=  76 ( 5.4%)  $ 4.62B (16.7%)
+
+Heavy tail: top 14 incidents (1%) = 58.4% of value; top 25 = 67.5%; median loss among incidents with amount = $0.90M
+Top 14 incidents: 9 off-chain (64%), vs 24.5% of all incidents
+Top 25 incidents: 15 off-chain (60%), vs 24.5% of all incidents
+Top 100 incidents: 56 off-chain (56%), vs 24.5% of all incidents
+Fisher exact (one-sided), off-chain over-represented in top 100: 56/100 vs 286/1295, p = 2.22e-12
+Outside the top 100 incidents (n=1295): off-chain share of value 35.6%
+
+Consensus (51%) attacks: n=12, $28.2M (0.10% of value), years 2018-2020, largest $18.0M; chains: ['Aeternity', 'AurumCoin', 'Bitcoin Gold', 'Ethereum Classic', 'Grin', 'MonaCoin', 'Verge', 'Vertcoin', 'ZenCash']
+
+By year: incidents, value, off-chain share of value, off-chain share of incidents
+  2018: n= 31  $ 1.12B  value  79.6%  incidents  29.0%
+  2019: n= 26  $ 0.28B  value  68.9%  incidents  53.8%
+  2020: n= 46  $ 3.98B  value  96.0%  incidents  28.3%
+  2021: n=127  $ 2.87B  value  35.2%  incidents  18.9%
+  2022: n=185  $ 3.63B  value  43.1%  incidents  27.0%
+  2023: n=197  $ 1.63B  value  61.4%  incidents  21.8%
+  2024: n=217  $ 1.67B  value  73.5%  incidents  24.0%
+  2025: n=148  $ 2.72B  value  72.1%  incidents  26.4%
+  2026: n=387  $ 8.86B  value  82.2%  incidents  19.9%
+
+E2  Bitcoin mining concentration (mempool.space API)
+  1m: blocks=4222  top1=24.21%  top2=45.50%  top3=62.29%  NC=3  HHI=1542  top3=['Foundry USA', 'AntPool', 'F2Pool']
+  3m: blocks=13218  top1=25.12%  top2=45.78%  top3=62.12%  NC=3  HHI=1533  top3=['Foundry USA', 'AntPool', 'F2Pool']
+  1y: blocks=52315  top1=27.67%  top2=46.14%  top3=59.49%  NC=3  HHI=1515  top3=['Foundry USA', 'AntPool', 'F2Pool']
+  ten weekly snapshots: NC=3 in all; top1 24.03-27.18%, top2 42.75-48.15%, top3 57.74-64.56%
+
+E2b Ethereum staking concentration (entities needed to exceed 1/3 and 1/2 of stake)
+  Lido H1 2026 report (2026-06-30): Lido 21.18%, Bitmine 11.5%, Coinbase 10.9%, Binance 7.9% -> >1/3 with 3, >1/2 with 4
+  Dune snapshot (via Panaprium) (2026-10-15): Lido 21.5%, Binance 7.4%, ether.fi 4.0%, Kraken 3.7%, Coinbase 3.3% -> >1/3 with 4, >1/2 with more than 5
+
+E3  Double-spend success (1-year shares): largest q=0.2767, top-2 q=0.4614, top-3 q=0.5949
+  z=1: largest 0.5789 | top-2 0.9392 | top-3 1.0000
+  z=6: largest 0.0866 | top-2 0.8250 | top-3 1.0000
+  confirmations to push P below 0.1%: largest pool z=19 (~3.2 h); top-2 coalition z=564 (~3.9 days)
+
+V1  Mirror fidelity: 21/21 CoinPaprika top-25 amounts match the mirror (within rounding); all 25 matched on name and date
+V2  Layer agreement, DefiLlama vs CoinPaprika (n=25): 22/25 = 88%, Cohen's kappa = 0.75
+    disagreement: Ronin: DefiLlama=Off-chain operations, CoinPaprika=On-chain code
+    disagreement: Drift: DefiLlama=On-chain code, CoinPaprika=Off-chain operations
+    disagreement: BitGrail: DefiLlama=On-chain code, CoinPaprika=Off-chain operations
+    agreement by value: 92.9%
+
+V3  Bootstrap 95% CIs (B=5000, incidents resampled):
+    off-chain share of all value      70.9% [48.6, 83.3]
+    off-chain share, exchanges        96.6% [87.1, 99.3]
+    code share, on-chain protocols    71.8% [58.0, 83.1]
+    exchanges minus on-chain, off-chain share: 71.2 pp [55.2, 82.5]
+    off-chain value share 2021: 35.2% [15.4, 59.3]
+    off-chain value share 2026: 82.2% [18.0, 95.0]
+
+V4  Off-chain value share by year, excluding each year's largest incident:
+    2018: without Coincheck ($534M) -> 61.2%
+    2019: without Upbit ($49M) -> 62.2%
+    2020: without LuBian ($3500M) -> 66.6%
+    2021: without Poly Network ($611M) -> 44.7%
+    2022: without Ronin Bridge ($624M) -> 31.4%
+    2023: without Mixin Network ($200M) -> 55.9%
+    2024: without DMM Bitcoin ($305M) -> 67.6%
+    2025: without Bybit ($1400M) -> 42.5%
+    2026: without Binance CEX ($6360M) -> 36.7%
+    mean 2021-22 = 38.0%, mean 2024-26 = 48.9%
+
+V5  Rosenfeld exact model (validated vs his Table 1): z=6 largest pool 0.1095 (Nakamoto 0.0866); top-2 0.7932 (Nakamoto 0.8250)
+    confirmations for P<0.1% under Rosenfeld: largest pool 25 (~4.2 h), top-2 907 (~6.3 days)
+
+V6  Exchange coverage: 10/10 of Crystal Intelligence's ten largest CEX hacks are in DefiLlama as CEX incidents
+    Consensus coverage: DefiLlama holds 12 of 31 known 51% attack events. Upper bound if each of the 19 missing events equalled the largest recorded ($18.0M): $370M = 1.32% of value
+
+V7  Exact 95% CIs for incident-count shares:
+    off-chain share of all incidents: 342/1395 = 24.5% [22.3, 26.9]
+    off-chain share of exchange incidents: 102/121 = 84.3% [76.6, 90.3]
+    code share of on-chain protocol incidents: 958/1198 = 80.0% [77.6, 82.2]
+    off-chain share of top-100 incidents: 56/100 = 56.0% [45.7, 65.9]
+
+V8  Ethereum without Bitmine (Lido report): top-3 = 39.98% (> 1/3 with 3 entities: True)
+
+V9  Audit of smaller incidents (outside the top 25) against DeFiHackLabs root causes:
+    matched incidents: 405; random sample of 50 (seed 42): agreement 50/50 = 100% [93, 100], kappa = nan
+    all 405 matched: agreement 98.8%, kappa = 0.28; DefiLlama off-chain in matched set: 4; DeFiHackLabs off-chain: 3
+V10 Off-chain label audit (smaller incidents, n=12): 11 confirmed, 1 unresolved, 0 contradicted

@@ -1,0 +1,13 @@
+date,name,note
+2018-05-13,MonaCoin,Selfish-mining / block-withholding reorg attack on a PoW chain
+2018-05-16,Bitcoin Gold,51% double-spend attack on a PoW chain
+2018-05-22,Verge,Majority-hash attack combined with timestamp manipulation on a PoW chain
+2018-06-02,ZenCash,51% double-spend attack on a PoW chain
+2018-11-12,AurumCoin,51% double-spend attack on a PoW chain
+2018-12-12,Vertcoin,51% double-spend attack on a PoW chain
+2019-01-06,Ethereum Classic,51% double-spend attack on a PoW chain
+2019-12-02,Vertcoin,51% reorg attack on a PoW chain (MIT DCI)
+2020-01-23,Bitcoin Gold,51% double-spend attack on a PoW chain (MIT DCI)
+2020-08-06,Ethereum Classic,51% double-spend attack on a PoW chain (Bitquery)
+2020-11-08,Grin,51% reorg attack on a PoW chain
+2020-12-08,Aeternity,51% double-spend attack on a PoW chain

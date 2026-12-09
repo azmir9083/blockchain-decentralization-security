@@ -1,0 +1,26 @@
+cp_name,defillama_name,date,cp_loss_usd_m,cp_category,cp_amount_derived
+Binance,Binance CEX,2026-10-29,6360,Signing pipeline,no
+Bybit,Bybit,2025-02-21,1400,Signing pipeline,no
+Ronin,Ronin Bridge,2022-03-23,624,Bridge checks,no
+Poly Network,Poly Network,2021-08-10,611,Contract code,no
+BNB Token Hub,Binance Bridge,2022-10-06,570,Bridge checks,no
+Coincheck,Coincheck,2018-01-26,534,Stolen keys,no
+Mt. Gox,Mt. Gox,2014-02-07,470,Exchange failure,no
+FTX drain,FTX,2022-11-12,450,Exchange failure,no
+Bitget,Bitget,2026-09-24,387,Signing pipeline,no
+Wormhole,Portal,2022-02-02,326,Bridge checks,no
+Liquid Network,Liquid Network,2026-09-06,320,Bridge checks,no
+DMM Bitcoin,DMM Bitcoin,2024-05-31,305,Signing pipeline,no
+Drift,Drift Trade,2026-04-01,295,Signing pipeline,no
+Kelp,Kelp,2026-04-18,293,Bridge checks,no
+PlayDapp,PlayDapp,2024-02-09,290,Stolen keys,no
+KuCoin,KuCoin,2020-09-29,281,Stolen keys,no
+Gate,Gate,2018-04-21,235,Stolen keys,no
+WazirX,WazirX: India,2024-07-18,234.9,Signing pipeline,no
+Cetus,Cetus CLMM,2025-05-22,223,Contract code,no
+Mixin,Mixin Network,2023-09-23,,Stolen keys,yes
+BitMart,BitMart,2021-12-04,,Stolen keys,yes
+Euler,Euler V1,2023-03-13,197,Contract code,no
+Nomad,Nomad,2022-08-01,190,Bridge checks,no
+Beanstalk,Beanstalk,2022-04-17,,Contract code,yes
+BitGrail,BitGrail,2018-02-12,,Exchange failure,yes

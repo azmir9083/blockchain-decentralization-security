@@ -1,0 +1,45 @@
+subset,rule,layer,incidents,incident_share_pct,loss_usd_m,value_share_pct
+All incidents,layer,Off-chain operations,342,24.5,19619.6,70.9
+All incidents,layer,On-chain code,997,71.5,7748.0,28.0
+All incidents,layer,Consensus (51%),12,0.9,28.2,0.1
+All incidents,layer,Insider fraud,42,3.0,284.7,1.0
+All incidents,layer,Unclassified,2,0.1,0.0,0.0
+"All incidents, technique-level rule",layer_t,Off-chain operations,349,25.0,19891.9,71.9
+"All incidents, technique-level rule",layer_t,On-chain code,990,71.0,7475.7,27.0
+"All incidents, technique-level rule",layer_t,Consensus (51%),12,0.9,28.2,0.1
+"All incidents, technique-level rule",layer_t,Insider fraud,42,3.0,284.7,1.0
+"All incidents, technique-level rule",layer_t,Unclassified,2,0.1,0.0,0.0
+Excluding Binance 2026 and LuBian 2020,layer,Off-chain operations,340,24.4,9759.6,54.8
+Excluding Binance 2026 and LuBian 2020,layer,On-chain code,997,71.6,7748.0,43.5
+Excluding Binance 2026 and LuBian 2020,layer,Consensus (51%),12,0.9,28.2,0.2
+Excluding Binance 2026 and LuBian 2020,layer,Insider fraud,42,3.0,284.7,1.6
+Excluding Binance 2026 and LuBian 2020,layer,Unclassified,2,0.1,0.0,0.0
+Custodial exchanges,layer,Off-chain operations,102,84.3,12594.4,96.6
+Custodial exchanges,layer,On-chain code,18,14.9,422.4,3.2
+Custodial exchanges,layer,Insider fraud,1,0.8,26.0,0.2
+"Custodial exchanges, technique-level rule",layer_t,Off-chain operations,102,84.3,12594.4,96.6
+"Custodial exchanges, technique-level rule",layer_t,On-chain code,18,14.9,422.4,3.2
+"Custodial exchanges, technique-level rule",layer_t,Insider fraud,1,0.8,26.0,0.2
+On-chain protocols,layer,Off-chain operations,186,15.5,2543.3,25.4
+On-chain protocols,layer,On-chain code,958,80.0,7193.3,71.8
+On-chain protocols,layer,Consensus (51%),12,1.0,28.2,0.3
+On-chain protocols,layer,Insider fraud,40,3.3,255.3,2.5
+On-chain protocols,layer,Unclassified,2,0.2,0.0,0.0
+"On-chain protocols, technique-level rule",layer_t,Off-chain operations,193,16.1,2757.6,27.5
+"On-chain protocols, technique-level rule",layer_t,On-chain code,951,79.4,6979.0,69.7
+"On-chain protocols, technique-level rule",layer_t,Consensus (51%),12,1.0,28.2,0.3
+"On-chain protocols, technique-level rule",layer_t,Insider fraud,40,3.3,255.3,2.5
+"On-chain protocols, technique-level rule",layer_t,Unclassified,2,0.2,0.0,0.0
+Other,layer,Off-chain operations,54,71.1,4481.9,97.1
+Other,layer,On-chain code,21,27.6,132.3,2.9
+Other,layer,Insider fraud,1,1.3,3.4,0.1
+"Other, technique-level rule",layer_t,Off-chain operations,54,71.1,4539.9,98.3
+"Other, technique-level rule",layer_t,On-chain code,21,27.6,74.3,1.6
+"Other, technique-level rule",layer_t,Insider fraud,1,1.3,3.4,0.1
+Bridge incidents,layer,Off-chain operations,28,25.7,1023.9,27.6
+Bridge incidents,layer,On-chain code,81,74.3,2691.2,72.4
+"On-chain protocols, excluding bridges",layer,Off-chain operations,159,14.6,1527.3,24.2
+"On-chain protocols, excluding bridges",layer,On-chain code,878,80.5,4502.7,71.3
+"On-chain protocols, excluding bridges",layer,Consensus (51%),12,1.1,28.2,0.4
+"On-chain protocols, excluding bridges",layer,Insider fraud,40,3.7,255.3,4.0
+"On-chain protocols, excluding bridges",layer,Unclassified,2,0.2,0.0,0.0
