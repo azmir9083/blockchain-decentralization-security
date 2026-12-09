@@ -1,6 +1,8 @@
 # Blockchain and Cybersecurity: Does Decentralization Improve Security?
 
+[![tests](https://github.com/azmir9083/blockchain-decentralization-security/actions/workflows/tests.yml/badge.svg)](https://github.com/azmir9083/blockchain-decentralization-security/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Incidents](https://img.shields.io/badge/Incidents%20analyzed-1%2C395-orange)](data/defillama_hacks_2026-12-07.json)
 [![Stolen value](https://img.shields.io/badge/Stolen%20value-%2427.68B-red)](results/summary.txt)
 [![Paper](https://img.shields.io/badge/Paper-IEEE%20format%20(PDF)-00629B)](paper/Bhuiyan_Blockchain_Decentralization_Security.pdf)
@@ -112,12 +114,16 @@ The analysis does not depend on hand-picked cases or on trusting one source.
 ```
 blockchain-decentralization-security/
 ├── src/
-│   └── analysis.py        # every experiment, validation check, table and figure
+│   ├── analysis.py        # every experiment, validation check, table and figure
+│   └── models.py          # Nakamoto (2008) and Rosenfeld (2014) double-spend models
+├── tests/                 # unit tests for the models + checks of the paper's headline numbers
 ├── data/                  # archived inputs (JSON / CSV)
 ├── results/               # computed tables (.csv) and summary.txt with every number in the paper
 ├── figures/               # Figs. 2–4 (.png / .pdf)
 ├── paper/                 # the paper (PDF)
+├── .github/workflows/     # CI: runs the tests on every push and pull request
 ├── CITATION.cff
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
@@ -135,6 +141,14 @@ python src/analysis.py
 ```
 
 The script runs in under a minute on a laptop, checks the double-spend models against the published tables, and writes every table to `results/` and every figure to `figures/`. All numbers in the paper are in `results/summary.txt`.
+
+### Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests check both double-spend models against the authors' published tables. They then run the full analysis and confirm the paper's headline numbers: 1,395 incidents and $27.68B; 70.9% of value lost off-chain; 96.6% of exchange losses off-chain; a Nakamoto coefficient of 3; and 0.79 for a top-2 coalition at six confirmations. GitHub Actions runs them on every push and pull request. It also fails if a fresh run changes any committed file in `results/`.
 
 ## Citation
 
